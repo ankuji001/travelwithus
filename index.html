@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TravelDeals - Holiday Flight Discounts 2025</title>
+
+  <style>
+    :root{
+      /* Warm Sunset Gradient palette (Theme A) */
+      --sun-1: #ff964f;
+      --sun-2: #ff5d8f;
+      --sun-3: #6930c3;
+      --accent-gold: #ffd700;
+      --airline-blue: #0f2f57;
+      --muted: #fff7f3;
+      --card-dark: rgba(10,18,34,0.6);
+      --glass: rgba(255,255,255,0.04);
+      --white: #ffffff;
+      --dark-text: #0b1220;
+    }
+
+    /* ---------- Base reset ---------- */
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height:1.5;
+      color:var(--dark-text);
+      background: linear-gradient(180deg, #fff 0%, #fff7f3 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+    /* ---------- Header ---------- */
+    header{
+      background: linear-gradient(135deg, rgba(105,48,195,0.92), rgba(255,93,143,0.92));
+      color:var(--white);
+      position:sticky; top:0; z-index:120;
+      box-shadow:0 6px 28px rgba(10,10,10,0.12);
+      backdrop-filter: blur(6px);
+    }
+    .header-content{
+      max-width:1200px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    }
+    .logo{font-size:1.6rem;font-weight:800;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:.6rem}
+    nav{display:flex;gap:1.1rem;align-items:center}
+    nav a{
+      color:rgba(255,255,255,0.95);
+      text-decoration:none;font-weight:600;padding:6px 8px;border-radius:6px;transition:all .25s;position:relative;font-size:1rem;
+    }
+    nav a:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,0.12)}
+
+    /* ---------- HERO (top-left) ---------- */
+    .hero{
+      position:relative;height:100vh;overflow:hidden;display:flex;align-items:flex-start;justify-content:flex-start;
+      background-image:
+        linear-gradient(180deg, rgba(105,48,195,0.18) 0%, rgba(255,93,143,0.05) 60%),
+        url(3.jpg);
+      background-size:cover;background-position:center;background-attachment:fixed;text-align:left;
+    }
+    .hero::before{
+      content:'';position:absolute;inset:0;background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.18) 60%);z-index:1;
+    }
+    .hero-bg{position:absolute;inset:0;z-index:0;transform:translateY(0);will-change:transform}
+
+    .hero-content{
+      position:relative;z-index:2;margin:3.2rem 0 0 3.2rem;max-width:720px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;
+      opacity:0;transform:translateY(22px);animation:revealUp .9s cubic-bezier(.2,.9,.2,1) .25s forwards;
+    }
+    @keyframes revealUp{to{opacity:1;transform:none}}
+
+    .greeting{
+      font-size:1.25rem;color:var(--accent-gold);font-weight:800;text-shadow:0 6px 18px rgba(0,0,0,0.35)
+    }
+    .hero-content h1{font-size:3rem;color:var(--white);font-weight:800;line-height:1.02;text-shadow: 3px 6px 28px rgba(0,0,0,0.55)}
+    .hero-content p{font-size:1.08rem;color:rgba(232,245,255,0.95);max-width:640px;text-shadow:2px 4px 12px rgba(0,0,0,0.35)}
+    .hero-ctas{display:flex;gap:12px;margin-top:8px}
+
+    /* Buttons used across site */
+    .btn{padding:10px 18px;border-radius:10px;border:none;font-weight:700;cursor:pointer;transition:transform .18s,box-shadow .18s}
+    .btn-primary{background:linear-gradient(135deg,var(--sun-1),var(--sun-2));color:var(--airline-blue);box-shadow:0 12px 32px rgba(255,150,79,0.18)}
+    .btn-primary:hover{transform:translateY(-4px);box-shadow:0 28px 64px rgba(255,93,143,0.18)}
+    .btn-secondary{background:transparent;border:1px solid rgba(255,255,255,0.18);color:var(--white)}
+    .btn-secondary:hover{transform:translateY(-3px)}
+
+    /* ---------- Offers banner ---------- */
+    .offers-banner{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:48px 20px;position:relative;overflow:hidden}
+    .offers-banner::before{content:'';position:absolute;top:-40%;right:-10%;width:500px;height:500px;background:rgba(255,255,255,0.04);border-radius:50%;z-index:0}
+    .offers-banner .container{position:relative;z-index:1}
+    .offers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:18px}
+    .offer-card{background:rgba(255,255,255,0.06);padding:22px;border-radius:14px;text-align:center;backdrop-filter: blur(6px);border:1px solid rgba(255,255,255,0.06);transition:transform .35s,box-shadow .35s;transform:translateY(12px);opacity:0}
+    .offer-card.visible{transform:none;opacity:1}
+    .offer-card h3{font-size:2.4rem;color:var(--accent-gold);margin-bottom:8px}
+    .offer-card p{color:rgba(255,255,255,0.95)}
+
+    /* ---------- Destinations ---------- */
+    .destinations{padding:80px 20px;background:linear-gradient(to bottom,#fff 0%, #fff7f3 100%)}
+    .destinations-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+    .destination-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 10px 32px rgba(15,20,30,0.06);transition:transform .35s,box-shadow .35s;transform:translateY(12px);opacity:0}
+    .destination-card.visible{transform:none;opacity:1}
+    .destination-image{height:200px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.6rem;position:relative}
+    .destination-image::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.25),rgba(0,0,0,0.12));}
+    .destination-info{padding:18px}
+    .destination-info .route{color:#6c757d;margin-bottom:6px}
+    .destination-info .price strong{color:var(--sun-2);font-size:1.3rem}
+    .destination-info .btn{margin-top:10px}
+
+    /* ---------- Booking Section (improved airline-inspired) ---------- */
+    .booking-section{padding:70px 20px;background:linear-gradient(180deg,#fff7f3 0%, #fff 100%)}
+    .booking-form-container{
+      background: linear-gradient(180deg, rgba(15,47,87,0.98), rgba(11,36,72,0.95));
+      color: #fff;padding:28px;border-radius:14px;box-shadow:0 18px 60px rgba(15,47,87,0.6);border:1px solid rgba(255,215,0,0.06);
+      max-width:980px;margin:0 auto;transform:translateY(12px);opacity:0;transition:transform .7s,opacity .7s;
+    }
+    .booking-form-container.visible{transform:none;opacity:1}
+    .booking-form-container h2{color:var(--accent-gold);font-size:1.9rem;margin-bottom:12px}
+    .form-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:12px}
+    .form-group label{display:block;margin-bottom:6px;font-weight:700;color:rgba(0, 0, 0, 0.9)}
+    input[type="text"], input[type="date"], input[type="number"], select{
+      width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.03);color:#000000;font-size:1rem;
+      transition:box-shadow .18s, transform .12s;
+    }
+    input:focus, select:focus{outline:none;box-shadow:0 12px 30px rgba(255,215,0,0.06);transform:translateY(-2px);border-color:var(--accent-gold)}
+    .btn-large{display:block;width:100%;padding:14px 18px;border-radius:10px;font-weight:800}
+
+    /* ---------- Modal ---------- */
+    .modal{display:none;position:fixed;z-index:150;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;padding:36px;overflow:auto}
+    .modal .modal-content{background:#fff;padding:22px;border-radius:12px;max-width:900px;width:100%;box-shadow:0 18px 60px rgba(0,0,0,0.28)}
+    .modal h2{margin-bottom:10px;color:var(--airline-blue)}
+    .close{float:right;color:#888;font-size:26px;font-weight:700;cursor:pointer}
+    .booking-summary{background:linear-gradient(180deg,#f5f7fa,#e8f3ff);padding:12px;border-radius:10px;margin-bottom:12px;border-left:5px solid var(--sun-2)}
+
+    /* ---------- Flight results ---------- */
+    .flight-results{display:flex;flex-direction:column;gap:12px}
+    .flight-result-item{background:#fff;border-radius:10px;padding:14px;border:1px solid #e8f0f8;box-shadow:0 6px 18px rgba(10,20,30,0.04);transform:translateY(12px);opacity:0;transition:transform .6s,opacity .6s}
+    .flight-result-item.visible{transform:none;opacity:1}
+
+    /* ---------- Bottom nav ---------- */
+    .bottom-nav{
+      position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+      width:2000px;max-width:2000px;background:linear-gradient(135deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+      border-radius:25px;padding:12px 22px;display:flex;justify-content:space-evenly;align-items:center;gap:16px;z-index:140;
+      box-shadow:0 12px 40px rgba(0,0,0,0.25);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.06)
+    }
+    .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--white);text-decoration:none;font-weight:700;transition:transform .28s,color .18s}
+    .bottom-nav a span{display:block;font-size:.95rem;line-height:1}
+    .bottom-nav a:hover{transform:translateY(-6px);color:var(--accent-gold)}
+    .bottom-nav a i{font-size:1.6rem;display:block}
+
+    /* Per-link animations - ensures consistent behavior */
+    .bottom-nav a:nth-child(1) i{animation:iconFloat 2.6s ease-in-out infinite}
+    .bottom-nav a:nth-child(2) i{animation:iconPulse 2.2s ease-in-out infinite}
+    .bottom-nav a:nth-child(3) i{animation:iconFloat 2.6s ease-in-out .25s infinite}
+    .bottom-nav a:nth-child(4) i{animation:iconPulse 2.2s ease-in-out .15s infinite}
+
+    @keyframes iconFloat{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.05)}100%{transform:translateY(0) scale(1)}}
+    @keyframes iconPulse{0%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.85}100%{transform:scale(1);opacity:1}}
+
+    /* When body.scrolled is present (left hero), bottom nav labels become dark */
+    body.scrolled .bottom-nav a{color:#111 !important}
+    body.scrolled .bottom-nav a i{color:#111 !important}
+
+    /* ---------- Reveal utility ---------- */
+    .reveal{opacity:0;transform:translateY(18px);will-change:transform,opacity}
+    .reveal.visible{opacity:1;transform:none;transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .7s ease}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:1100px){
+      .bottom-nav{width:calc(100% - 40px);max-width:calc(100% - 40px)}
+    }
+    @media (max-width:900px){
+      .hero-content{margin:20px;max-width:90%}
+      .hero-content h1{font-size:2rem}
+      .booking-form-container{padding:18px}
+      .destination-image{height:160px}
+      .bottom-nav a span{font-size:.78rem}
+      .bottom-nav a i{font-size:1.3rem}
+      .offers-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .header-content{flex-direction:column;gap:12px}
+      .bottom-nav{bottom:10px;padding:8px}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-content container">
+      <a href="#home" class="logo">✈️ <span style="letter-spacing:.6px">TravelDeals</span></a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#booking">Book</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero" aria-label="Main hero">
+    <div class="hero-bg" id="heroParallax" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="greeting" id="greeting">Hey there!</div>
+      <h1>New Year 2025 — Holiday Flight Discounts ✨</h1>
+      <p>Save up to 30% on flights to India, Europe & more. Curated deals, flexible options, and secure booking.</p>
+
+      <div class="hero-ctas">
+        <button class="btn btn-primary" onclick="scrollToSection('booking')">✨ Book Your Flight Now</button>
+        <button class="btn btn-secondary" onclick="scrollToSection('offers')">Explore Offers</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Offers Banner -->
+  <section id="offers" class="offers-banner reveal">
+    <div class="container">
+      <h2>🎉 Limited Time Offers</h2>
+      <div class="offers-grid">
+        <div class="offer-card reveal">
+          <h3>30% Off</h3>
+          <p>USA to India Flights</p>
+          <p class="offer-code">Code: HOLIDAY30</p>
+        </div>
+        <div class="offer-card reveal">
+          <h3>$499*</h3>
+          <p>Starting Price</p>
+          <p class="offer-date">Valid till Dec 31, 2025</p>
+        </div>
+        <div class="offer-card reveal">
+          <h3>Free</h3>
+          <p>Flight Insurance</p>
+          <p class="offer-date">On Round Trip Bookings</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Destinations -->
+  <section id="destinations" class="destinations container">
+    <h2 style="margin-bottom:18px">🌍 Popular Destinations</h2>
+    <div class="destinations-grid">
+      <!-- sample items -->
+      <div class="destination-card reveal">
+        <div class="destination-image" style="background-image:url(https://media.cnn.com/api/v1/images/stellar/prod/181105110720-03-delhi-india-what-to-see-photos-swaminarayan-akshardham.jpg?q=w_1920,h_1080,x_0,y_0,c_fill)"><h3>Delhi</h3></div>
+        <div class="destination-info">
+          <p class="route">New York → Delhi</p>
+          <p class="price">From <strong>$499</strong></p>
+          <p class="duration">⏱️ 15-18 hours</p>
+          <button class="btn btn-secondary" onclick="openBooking('JFK','DEL')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="destination-card reveal">
+        <div class="destination-image" style="background-image:url(https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/40/ce/c3/mumbai-marine-drive-along.jpg?w=900&h=-1&s=1)"><h3>Mumbai</h3></div>
+        <div class="destination-info">
+          <p class="route">Los Angeles → Mumbai</p>
+          <p class="price">From <strong>$549</strong></p>
+          <p class="duration">⏱️ 16-20 hours</p>
+          <button class="btn btn-secondary" onclick="openBooking('LAX','BOM')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="destination-card reveal">
+        <div class="destination-image" style="background-image:url(https://t4.ftcdn.net/jpg/13/77/26/63/360_F_1377266312_jRydmbVRledy8RPzhOpRtPCNwIl46lEI.jpg)"><h3>Hyderabad</h3></div>
+        <div class="destination-info">
+          <p class="route">Chicago → Hyderabad</p>
+          <p class="price">From <strong>$599</strong></p>
+          <p class="duration">⏱️ 18-22 hours</p>
+          <button class="btn btn-secondary" onclick="openBooking('ORD','HYD')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="destination-card reveal">
+        <div class="destination-image" style="background-image:url(https://lh3.googleusercontent.com/P1pH63Mha7eGjsffzAfSZGYOD70cqCfZVB6iO9lllTuyJGu6m3jePOWpWy7Cq_5n_4Si1XKFxOhz1ueBm0GxPvpWFDUDeW8gyPcMOIkBJpzCqNlm8t3CoJ2w1zgv1huJZ340TOWR)"><h3>Chennai</h3></div>
+        <div class="destination-info">
+          <p class="route">Miami → Chennai</p>
+          <p class="price">From <strong>$649</strong></p>
+          <p class="duration">⏱️ 18-24 hours</p>
+          <button class="btn btn-secondary" onclick="openBooking('MIA','MAA')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="destination-card reveal">
+        <div class="destination-image" style="background-image:url('https://www.visitlondon.com/-/media/images/london/visit/things-to-do/sightseeing/london-itinerary/london-itinerary-lp-shutterstock-1920x1080.jpg?mw=640&rev=dc155c2c0c0e475da02214e5e1a5da38&hash=47FA2934724A82FF75BE95A22BC98B0E')"><h3>London</h3></div>
+        <div class="destination-info">
+          <p class="route">New York → London</p>
+          <p class="price">From <strong>$299</strong></p>
+          <p class="duration">⏱️ 7-8 hours</p>
+          <button class="btn btn-secondary" onclick="openBooking('JFK','LHR')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="destination-card reveal">
+        <div class="destination-image" style="background-image:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&h=480&fit=crop')"><h3>Paris</h3></div>
+        <div class="destination-info">
+          <p class="route">Boston → Paris</p>
+          <p class="price">From <strong>$349</strong></p>
+          <p class="duration">⏱️ 7-9 hours</p>
+          <button class="btn btn-secondary" onclick="openBooking('BOS','CDG')">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="booking-section">
+    <div class="container">
+      <h2 style="margin-bottom:12px">✈️ Search & Book Your Flight</h2>
+
+      <div class="booking-form-container reveal" id="bookingFormContainer">
+        <form id="bookingForm" onsubmit="handleFlightSearch(event)">
+          <div class="form-group">
+            <div>
+              <label for="from">From</label>
+              <input type="text" id="from" placeholder="Departure City (e.g., JFK)" required>
+            </div>
+            <div>
+              <label for="to">To</label>
+              <input type="text" id="to" placeholder="Destination City (e.g., DEL)" required>
+            </div>
+            <div>
+              <label for="tripType">Trip Type</label>
+              <select id="tripType" required onchange="toggleReturnDate()">
+                <option value="round">Round Trip</option>
+                <option value="oneway">One Way</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div>
+              <label for="departDate">Departure Date</label>
+              <input type="date" id="departDate" required>
+            </div>
+            <div id="returnDateGroup">
+              <label for="returnDate">Return Date</label>
+              <input type="date" id="returnDate" required>
+            </div>
+            <div>
+              <label for="passengers">Passengers</label>
+              <input type="number" id="passengers" min="1" max="9" value="1" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div>
+              <label for="cabin">Cabin Class</label>
+              <select id="cabin" required>
+                <option value="economy">Economy</option>
+                <option value="business">Business</option>
+                <option value="first">First Class</option>
+              </select>
+            </div>
+            <div>
+              <label for="promoCode">Promo Code</label>
+              <input type="text" id="promoCode" placeholder="e.g., HOLIDAY30">
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <button type="submit" class="btn btn-primary btn-large">🔍 Search Flights</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="modal" aria-hidden="true">
+    <div class="modal-content modal-large">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>✈️ Complete Your Booking</h2>
+      <div id="bookingSummary" class="booking-summary"></div>
+
+      <form id="passengerForm" class="passenger-form" onsubmit="handleBookingSubmit(event)">
+        <div class="form-section">
+          <h3 class="form-section-title">👤 Passenger Details</h3>
+          <div id="passengerFields" class="passenger-fields-container"></div>
+        </div>
+
+        <div class="form-section">
+          <h3 class="form-section-title">📍 Contact Information</h3>
+          <div class="form-row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+            <div>
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" placeholder="John Doe" required>
+            </div>
+            <div>
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="john@example.com" required>
+            </div>
+            <div>
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="+1 (555) 000-0000" required>
+            </div>
+            <div>
+              <label for="address">Address</label>
+              <input type="text" id="address" placeholder="123 Main Street" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3 class="form-section-title">💳 Payment Information</h3>
+          <div class="form-row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+            <div>
+              <label for="paymentMethod">Payment Method</label>
+              <select id="paymentMethod" required>
+                <option value="">Select Payment Method</option>
+                <option value="credit">💳 Credit Card</option>
+                <option value="debit">🏧 Debit Card</option>
+                <option value="upi">📱 UPI</option>
+                <option value="paypal">🅿️ PayPal</option>
+              </select>
+            </div>
+            <div>
+              <label for="cardName">Cardholder Name</label>
+              <input type="text" id="cardName" placeholder="Name on Card" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="terms" style="display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px;background:#f0f7ff;border-radius:8px">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">I agree to the Terms & Conditions and Privacy Policy</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-large">✅ Complete Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Results Modal -->
+  <div id="resultsModal" class="modal" aria-hidden="true">
+    <div class="modal-content modal-large">
+      <span class="close" onclick="closeResultsModal()">&times;</span>
+      <h2>🔍 Available Flights</h2>
+      <div id="flightResults" class="flight-results"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="quick links">
+    <a href="#home"><i>🏠</i><span>Home</span></a>
+    <a href="#destinations"><i>🌍</i><span>Destinations</span></a>
+    <a href="#booking"><i>✈️</i><span>Book</span></a>
+    <a href="#contact"><i>💬</i><span>Contact</span></a>
+  </nav>
+
+  <!-- Footer -->
+  <footer id="contact" style="background:linear-gradient(135deg,var(--sun-2),var(--sun-3));color:#fff;text-align:center;padding:24px;margin-top:36px">
+    <div class="container">
+      <p>&copy; 2025 TravelDeals. All rights reserved.</p>
+      <p>Your trusted partner for amazing flight deals!</p>
+    </div>
+  </footer>
+
+  <!-- ----- Scripts ----- -->
+  <script>
+    /* Utilities & DOM references */
+    const hero = document.getElementById('home');
+    const heroBg = document.getElementById('heroParallax');
+    const body = document.body;
+    const revealEls = document.querySelectorAll('.reveal, .destination-card, .offer-card, .booking-form-container, .flight-result-item');
+    const bottomNav = document.querySelector('.bottom-nav');
+
+    /* Scroll handling: toggle body.scrolled when hero leaves viewport; parallax; reveal */
+    function onScroll(){
+      const heroRect = hero.getBoundingClientRect();
+      // if hero bottom is at or above top of viewport -> scrolled
+      if(heroRect.bottom <= 40 || window.scrollY > (hero.offsetHeight - 60)){
+        body.classList.add('scrolled');
+      } else {
+        body.classList.remove('scrolled');
+      }
+
+      // parallax: small translate upward as you scroll
+      if(heroBg){
+        const pct = Math.min(1, window.scrollY / (hero.offsetHeight || 800));
+        heroBg.style.transform = `translateY(${pct * -30}px)`;
+      }
+
+      // reveal on scroll
+      revealEls.forEach((el, idx) => {
+        const r = el.getBoundingClientRect();
+        if(r.top < window.innerHeight - 120){
+          el.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('load', () => {
+      // initial small stagger for hero child elements
+      const heroChildren = document.querySelectorAll('.hero-content > *');
+      heroChildren.forEach((el, i) => {
+        el.style.opacity = 0;
+        el.style.transform = 'translateY(18px)';
+        setTimeout(()=>{ el.style.transition = 'transform .7s cubic-bezier(.2,.9,.2,1), opacity .7s ease'; el.style.opacity = 1; el.style.transform = 'translateY(0)'; }, 180 + i*140);
+      });
+
+      // reveal a few elements after load
+      setTimeout(()=> { onScroll(); }, 300);
+    });
+
+    /* Ensure bottom-nav icon animations start reliably (fixes previously "stuck" icons) */
+    document.querySelectorAll('.bottom-nav a i').forEach(i=>{
+      const a = i.style.animation;
+      i.style.animation = 'none';
+      // force reflow
+      void i.offsetWidth;
+      i.style.animation = a || '';
+    });
+
+    /* Smooth scroll helper */
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    window.scrollToSection = scrollToSection;
+
+    /* Booking helpers */
+    const bookingModal = document.getElementById('bookingModal');
+    const bookingSummary = document.getElementById('bookingSummary');
+    const passengerFields = document.getElementById('passengerFields');
+    const resultsModal = document.getElementById('resultsModal');
+    const flightResults = document.getElementById('flightResults');
+
+    function openBooking(from='', to=''){
+      // prefill form inputs
+      if(from) document.getElementById('from').value = from;
+      if(to) document.getElementById('to').value = to;
+      // scroll to booking
+      scrollToSection('booking');
+      // small highlight
+      document.getElementById('bookingFormContainer').classList.add('visible');
+    }
+    window.openBooking = openBooking;
+
+    // toggle return date based on trip type
+    function toggleReturnDate(){
+      const trip = document.getElementById('tripType').value;
+      const group = document.getElementById('returnDateGroup');
+      const input = document.getElementById('returnDate');
+      if(trip === 'oneway'){
+        group.style.display = 'none';
+        input.required = false;
+      } else {
+        group.style.display = '';
+        input.required = true;
+      }
+    }
+    // ensure initial state
+    toggleReturnDate();
+
+    /* Simulate flight search (renders results modal) */
+    function handleFlightSearch(e){
+      e.preventDefault();
+      const from = document.getElementById('from').value || 'NYC';
+      const to = document.getElementById('to').value || 'DEL';
+      const depart = document.getElementById('departDate').value || '2025-12-15';
+      const tripType = document.getElementById('tripType').value;
+      const passengers = +document.getElementById('passengers').value || 1;
+      const cabin = document.getElementById('cabin').value;
+
+      // show "searching" UI
+      flightResults.innerHTML = `<div style="padding:18px">Searching flights from <strong>${from}</strong> to <strong>${to}</strong> — <em>Please wait...</em></div>`;
+      resultsModal.style.display = 'flex';
+      resultsModal.setAttribute('aria-hidden','false');
+
+      // simulate async fetch and show sample results
+      setTimeout(()=>{
+        const sample = generateSampleFlights(from,to,depart,tripType,cabin,passengers);
+        flightResults.innerHTML = '';
+        sample.forEach((f, idx)=>{
+          const div = document.createElement('div');
+          div.className = 'flight-result-item visible';
+          div.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div>
+                <strong>${f.carrier}</strong>
+                <div style="color:#6c757d">${f.route}</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-weight:800;font-size:1.2rem">${f.price}</div>
+                <div style="color:#6c757d">${f.duration}</div>
+                <div style="margin-top:8px"><button class="btn btn-primary" onclick='openConfirmBooking(${JSON.stringify(JSON.stringify(f))})'>Select</button></div>
+              </div>
+            </div>
+          `;
+          flightResults.appendChild(div);
+        });
+      }, 800);
+    }
+    window.handleFlightSearch = handleFlightSearch;
+
+    function generateSampleFlights(from,to,depart,trip,cabin,passengers){
+      // simple deterministic sample list
+      return [
+        {carrier:'Sunset Airways', route:`${from} → ${to} • ${depart}`, duration:'15h 30m (1 stop)', price:`$${(399 + Math.floor(Math.random()*300))}`, cabin},
+        {carrier:'Golden Skies', route:`${from} → ${to} • ${depart}`, duration:'16h 10m (1 stop)', price:`$${(429 + Math.floor(Math.random()*250))}`, cabin},
+        {carrier:'Aurora Wings', route:`${from} → ${to} • ${depart}`, duration:'14h 55m (direct)', price:`$${(499 + Math.floor(Math.random()*150))}`, cabin}
+      ];
+    }
+
+    /* Open confirm booking (populates modal with summary and passenger fields) */
+    function openConfirmBooking(flightJson){
+      let flight;
+      try{ flight = JSON.parse(flightJson); } catch(e){ flight = JSON.parse(flightJson.replace(/&quot;/g,'"')) }
+      // fill booking summary
+      bookingSummary.innerHTML = `
+        <strong>${flight.carrier}</strong>
+        <p style="margin:.25rem 0;color:#444">${flight.route}</p>
+        <p style="margin:.25rem 0"><strong>${flight.price}</strong> • ${flight.duration}</p>
+      `;
+      // populate passenger fields based on passenger count
+      const pCount = Number(document.getElementById('passengers').value) || 1;
+      passengerFields.innerHTML = '';
+      for(let i=1;i<=pCount;i++){
+        const div = document.createElement('div');
+        div.className = 'passenger-card';
+        div.style.marginBottom = '8px';
+        div.innerHTML = `
+          <h4 style="margin-bottom:8px">Passenger ${i}</h4>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">
+            <input type="text" required placeholder="Full name (Passenger ${i})" name="pname${i}">
+            <select required name="pgender${i}">
+              <option value="">Gender</option><option>Male</option><option>Female</option><option>Other</option>
+            </select>
+            <input type="text" required placeholder="DOB (YYYY-MM-DD)" name="pdob${i}">
+          </div>
+        `;
+        passengerFields.appendChild(div);
+      }
+
+      bookingModal.style.display = 'flex';
+      bookingModal.setAttribute('aria-hidden','false');
+    }
+    window.openConfirmBooking = openConfirmBooking;
+
+    /* Modal controls */
+    function closeModal(){
+      bookingModal.style.display = 'none';
+      bookingModal.setAttribute('aria-hidden','true');
+    }
+    function closeResultsModal(){
+      resultsModal.style.display = 'none';
+      resultsModal.setAttribute('aria-hidden','true');
+    }
+    window.closeModal = closeModal;
+    window.closeResultsModal = closeResultsModal;
+
+    // handle booking submission (simple simulation)
+    function handleBookingSubmit(e){
+      e.preventDefault();
+      alert('Booking completed — this is a demo. In production, integrate payment gateway.');
+      closeModal();
+    }
+    window.handleBookingSubmit = handleBookingSubmit;
+
+    // helper to accept the flight selection and prefill booking modal with flight info (stringified)
+    window.openConfirmBooking = openConfirmBooking;
+
+    // Close modals with Escape key
+    window.addEventListener('keydown', (ev) => {
+      if(ev.key === 'Escape'){
+        closeModal();
+        closeResultsModal();
+      }
+    });
+
+    // Ensure reveal elements show as user scrolls into view (intersection observer)
+    (function initObserver(){
+      const items = document.querySelectorAll('.reveal, .offer-card, .destination-card, .booking-form-container, .flight-result-item');
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(ent => {
+          if(ent.isIntersecting){
+            ent.target.classList.add('visible');
+            // do not unobserve for smooth persistent effect
+            obs.unobserve(ent.target);
+          }
+        });
+      }, {threshold:0.15});
+      items.forEach(i => obs.observe(i));
+    })();
+
+    // final initial call
+    onScroll();
+  </script>
+</body>
+</html>
